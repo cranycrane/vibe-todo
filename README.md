@@ -7,6 +7,7 @@ VibeToDo is a small dark-theme TODO/task manager for programmers and vibe coders
 - ASP.NET Core Razor Pages
 - .NET 10
 - Entity Framework Core
+- ASP.NET Core Identity
 - SQL Server / Azure SQL Database
 - Static assets in `wwwroot`, with optional external asset base URL support
 
@@ -23,7 +24,46 @@ dotnet ef database update
 dotnet run
 ```
 
-Open the URL shown by `dotnet run`.
+Open one of the local URLs:
+
+```text
+https://localhost:7207
+http://localhost:5207
+```
+
+`dotnet run` also prints the active URL in the terminal as `Now listening on: ...`.
+
+The included `Properties/launchSettings.json` runs the app in `Development` mode for local `dotnet run`, so user secrets are loaded automatically.
+
+## Authentication
+
+The app requires login before the dashboard and TODO features can be used. Registration is enabled from the login page.
+
+A default demo user is seeded from configuration:
+
+```text
+Email: demo@vibetodo.local
+Password: VibeToDo!2026
+```
+
+The seed values live in `appsettings.json`:
+
+```json
+{
+  "SeedUser": {
+    "Email": "demo@vibetodo.local",
+    "Password": "VibeToDo!2026"
+  }
+}
+```
+
+For a real deployment, override these values in Azure App Service configuration or remove the seed user after testing.
+
+To run only migrations and default-user seeding without starting the web server:
+
+```bash
+dotnet run -- --seed-only
+```
 
 ## Database configuration
 
@@ -40,6 +80,14 @@ Example Azure-style environment variable name:
 ```text
 ConnectionStrings__DefaultConnection
 ```
+
+For Azure App Service, configure this as an application setting or connection string named `DefaultConnection`. If using application settings, the exact key must be:
+
+```text
+ConnectionStrings__DefaultConnection
+```
+
+Do not use only `DefaultConnection` as a plain application setting; the app reads `ConnectionStrings:DefaultConnection`.
 
 ## EF Core migrations
 
@@ -98,3 +146,17 @@ https://yourstorage.blob.core.windows.net/assets/css/site.css
 - Set `ConnectionStrings:DefaultConnection` in App Service configuration.
 - Optionally upload `wwwroot/css`, `wwwroot/js`, and `wwwroot/images` to Azure Blob Storage and set `StaticAssets:BaseUrl`.
 - Use GitHub Actions to restore, build, publish, and deploy the app to Azure App Service.
+
+Manual ZIP deployment example:
+
+```bash
+dotnet publish VibeToDo.csproj -c Release -o publish
+cd publish
+zip -r ../vibetodo.zip .
+cd ..
+az webapp deploy \
+  --resource-group pa200-hw2-vibetodo \
+  --name app-vibetodo-jakub-pa053 \
+  --src-path vibetodo.zip \
+  --type zip
+```

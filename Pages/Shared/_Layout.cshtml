@@ -1,4 +1,6 @@
+@using Microsoft.AspNetCore.Identity
 @inject IConfiguration Configuration
+@inject SignInManager<IdentityUser> SignInManager
 @{
     string AssetUrl(string path)
     {
@@ -33,8 +35,20 @@
             <span class="brand-text">VibeToDo</span>
         </a>
         <nav class="top-nav" aria-label="Primary">
-            <a asp-page="/Index">Dashboard</a>
-            <a asp-page="/Todos/Create" class="nav-action">New task</a>
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <span class="user-chip">@User.Identity?.Name</span>
+                <a asp-page="/Index">Dashboard</a>
+                <a asp-page="/Todos/Create" class="nav-action">New task</a>
+                <form method="post" asp-page="/Account/Logout" class="logout-form">
+                    <button type="submit" class="ghost-button">Sign out</button>
+                </form>
+            }
+            else
+            {
+                <a asp-page="/Account/Login">Sign in</a>
+                <a asp-page="/Account/Register" class="nav-action">Register</a>
+            }
         </nav>
     </header>
 

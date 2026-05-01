@@ -1,0 +1,23 @@
+@page
+@model VibeToDo.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<section class="details-shell danger-zone">
+    <div class="details-header">
+        <div>
+            <p class="terminal-label">chmod denied</p>
+            <h1>Access denied.</h1>
+        </div>
+    </div>
+    <div class="details-body">
+        <div class="detail-block">
+            <span>Session</span>
+            <p>You do not have permission to access this page.</p>
+        </div>
+    </div>
+    <div class="form-actions">
+        <a asp-page="/Index" class="primary-button">Back to dashboard</a>
+    </div>
+</section>

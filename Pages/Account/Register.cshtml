@@ -1,0 +1,47 @@
+@page
+@model VibeToDo.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="form-shell auth-shell">
+    <div class="form-header">
+        <p class="terminal-label">useradd vibe-coder</p>
+        <h1>Create an account.</h1>
+        <p class="hero-copy">Registration is open for this school demo app.</p>
+    </div>
+
+    <form method="post" class="todo-form">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <label>
+            <span>Email</span>
+            <input asp-for="Input.Email" autocomplete="username" autofocus />
+            <span asp-validation-for="Input.Email" class="validation-message"></span>
+        </label>
+
+        <label>
+            <span>Password</span>
+            <input asp-for="Input.Password" autocomplete="new-password" />
+            <span asp-validation-for="Input.Password" class="validation-message"></span>
+        </label>
+
+        <label>
+            <span>Confirm password</span>
+            <input asp-for="Input.ConfirmPassword" autocomplete="new-password" />
+            <span asp-validation-for="Input.ConfirmPassword" class="validation-message"></span>
+        </label>
+
+        <p class="form-note">Password needs at least 8 characters, uppercase, lowercase, number, and symbol.</p>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-button">Register</button>
+            <a asp-page="/Account/Login" asp-route-returnUrl="@Model.ReturnUrl" class="ghost-button">Sign in</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

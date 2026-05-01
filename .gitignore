@@ -1,5 +1,7 @@
 bin/
 obj/
+publish/
+*.zip
 .vs/
 .vscode/
 *.user
@@ -7,3 +9,4 @@ obj/
 *.db
 *.log
 appsettings.Production.json
+.env

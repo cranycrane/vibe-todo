@@ -1,0 +1,44 @@
+@page
+@model VibeToDo.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="form-shell auth-shell">
+    <div class="form-header">
+        <p class="terminal-label">ssh vibe@todo</p>
+        <h1>Sign in to VibeToDo.</h1>
+        <p class="hero-copy">Login is required before the task dashboard can be used.</p>
+    </div>
+
+    <form method="post" class="todo-form">
+        <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <label>
+            <span>Email</span>
+            <input asp-for="Input.Email" autocomplete="username" autofocus placeholder="demo@vibetodo.local" />
+            <span asp-validation-for="Input.Email" class="validation-message"></span>
+        </label>
+
+        <label>
+            <span>Password</span>
+            <input asp-for="Input.Password" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="validation-message"></span>
+        </label>
+
+        <label class="checkbox-row">
+            <input asp-for="Input.RememberMe" />
+            <span>Remember this session</span>
+        </label>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-button">Sign in</button>
+            <a asp-page="/Account/Register" asp-route-returnUrl="@Model.ReturnUrl" class="ghost-button">Register</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
