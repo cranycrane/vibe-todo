@@ -1,0 +1,54 @@
+@inject IConfiguration Configuration
+@{
+    string AssetUrl(string path)
+    {
+        var baseUrl = Configuration["StaticAssets:BaseUrl"];
+        var cleanPath = path.TrimStart('/');
+
+        if (string.IsNullOrWhiteSpace(baseUrl))
+        {
+            return Url.Content($"~/{cleanPath}");
+        }
+
+        return $"{baseUrl.TrimEnd('/')}/{cleanPath}";
+    }
+
+    var title = ViewData["Title"] is string pageTitle
+        ? $"{pageTitle} - VibeToDo"
+        : "VibeToDo";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title</title>
+    <link rel="icon" type="image/svg+xml" href="@AssetUrl("/images/logo.svg")" />
+    <link rel="stylesheet" href="@AssetUrl("/css/site.css")" />
+</head>
+<body>
+    <header class="app-header">
+        <a class="brand" asp-page="/Index" aria-label="VibeToDo home">
+            <img src="@AssetUrl("/images/logo.svg")" alt="" class="brand-logo" />
+            <span class="brand-text">VibeToDo</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+            <a asp-page="/Index">Dashboard</a>
+            <a asp-page="/Todos/Create" class="nav-action">New task</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <span>VibeToDo</span>
+        <span class="footer-dot">/</span>
+        <span>Refactor later, ship today.</span>
+    </footer>
+
+    <script src="@AssetUrl("/js/site.js")"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

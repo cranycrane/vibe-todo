@@ -1,0 +1,50 @@
+@page "{id:int}"
+@model VibeToDo.Pages.Todos.DetailsModel
+@{
+    ViewData["Title"] = "Details";
+    var item = Model.TodoItem;
+}
+
+<section class="details-shell">
+    <div class="details-header">
+        <div>
+            <p class="terminal-label">cat task-@(item.Id).json</p>
+            <h1>@item.Title</h1>
+        </div>
+        <div class="task-badges">
+            <span class="status-badge">@item.Status</span>
+            <span class="priority-badge">@item.Priority</span>
+        </div>
+    </div>
+
+    <div class="details-body">
+        <div class="detail-block">
+            <span>Description</span>
+            <p>@(string.IsNullOrWhiteSpace(item.Description) ? "No notes yet." : item.Description)</p>
+        </div>
+        <div class="detail-grid">
+            <div class="detail-block">
+                <span>Tags</span>
+                <p>@(string.IsNullOrWhiteSpace(item.Tags) ? "untagged" : item.Tags)</p>
+            </div>
+            <div class="detail-block">
+                <span>Due date</span>
+                <p>@(item.DueDate?.ToString("yyyy-MM-dd") ?? "unscheduled")</p>
+            </div>
+            <div class="detail-block">
+                <span>Created</span>
+                <p>@item.CreatedAt.ToString("yyyy-MM-dd HH:mm") UTC</p>
+            </div>
+            <div class="detail-block">
+                <span>Updated</span>
+                <p>@item.UpdatedAt.ToString("yyyy-MM-dd HH:mm") UTC</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a asp-page="/Todos/Edit" asp-route-id="@item.Id" class="primary-button">Edit task</a>
+        <a asp-page="/Todos/Delete" asp-route-id="@item.Id" class="danger-button">Delete</a>
+        <a asp-page="/Index" class="ghost-button">Back</a>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="details-shell danger-zone">
+    <div class="details-header">
+        <div>
+            <p class="terminal-label">throw new Exception()</p>
+            <h1>Something failed.</h1>
+        </div>
+    </div>
+    <div class="details-body">
+        <div class="detail-block">
+            <span>Request</span>
+            <p>@(Model.ShowRequestId ? Model.RequestId : "unknown")</p>
+        </div>
+    </div>
+    <div class="form-actions">
+        <a asp-page="/Index" class="primary-button">Back to dashboard</a>
+    </div>
+</section>

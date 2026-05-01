@@ -1,0 +1,32 @@
+@page "{id:int}"
+@model VibeToDo.Pages.Todos.DeleteModel
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<section class="details-shell danger-zone">
+    <div class="details-header">
+        <div>
+            <p class="terminal-label">rm task-@Model.TodoItem.Id</p>
+            <h1>Delete this task?</h1>
+        </div>
+        <span class="priority-badge">Bug magnet</span>
+    </div>
+
+    <div class="details-body">
+        <div class="detail-block">
+            <span>Title</span>
+            <p>@Model.TodoItem.Title</p>
+        </div>
+        <div class="detail-block">
+            <span>Description</span>
+            <p>@(string.IsNullOrWhiteSpace(Model.TodoItem.Description) ? "No notes yet." : Model.TodoItem.Description)</p>
+        </div>
+    </div>
+
+    <form method="post" class="form-actions">
+        <input type="hidden" asp-for="TodoItem.Id" />
+        <button type="submit" class="danger-button">Delete task</button>
+        <a asp-page="/Index" class="ghost-button">Cancel</a>
+    </form>
+</section>

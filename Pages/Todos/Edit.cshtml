@@ -1,0 +1,66 @@
+@page "{id:int}"
+@model VibeToDo.Pages.Todos.EditModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<section class="form-shell">
+    <div class="form-header">
+        <p class="terminal-label">vim task-@(Model.TodoItem.Id).md</p>
+        <h1>Refactor later, edit now.</h1>
+    </div>
+
+    <form method="post" class="todo-form">
+        <input type="hidden" asp-for="TodoItem.Id" />
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <label>
+            <span>Title</span>
+            <input asp-for="TodoItem.Title" autofocus />
+            <span asp-validation-for="TodoItem.Title" class="validation-message"></span>
+        </label>
+
+        <label>
+            <span>Description</span>
+            <textarea asp-for="TodoItem.Description" rows="6"></textarea>
+            <span asp-validation-for="TodoItem.Description" class="validation-message"></span>
+        </label>
+
+        <div class="form-grid">
+            <label>
+                <span>Status</span>
+                <select asp-for="TodoItem.Status" asp-items="Html.GetEnumSelectList<TodoStatus>()"></select>
+            </label>
+            <label>
+                <span>Priority</span>
+                <select asp-for="TodoItem.Priority" asp-items="Html.GetEnumSelectList<TodoPriority>()"></select>
+            </label>
+        </div>
+
+        <div class="form-grid">
+            <label>
+                <span>Tags</span>
+                <input asp-for="TodoItem.Tags" />
+                <span asp-validation-for="TodoItem.Tags" class="validation-message"></span>
+            </label>
+            <label>
+                <span>Due date</span>
+                <input asp-for="TodoItem.DueDate" />
+            </label>
+        </div>
+
+        <div class="timestamp-row">
+            <span>Created @Model.TodoItem.CreatedAt.ToString("yyyy-MM-dd HH:mm") UTC</span>
+            <span>Updated @Model.TodoItem.UpdatedAt.ToString("yyyy-MM-dd HH:mm") UTC</span>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-button">Save changes</button>
+            <a asp-page="/Todos/Details" asp-route-id="@Model.TodoItem.Id" class="ghost-button">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

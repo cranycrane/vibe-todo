@@ -1,0 +1,60 @@
+@page
+@model VibeToDo.Pages.Todos.CreateModel
+@{
+    ViewData["Title"] = "Create";
+}
+
+<section class="form-shell">
+    <div class="form-header">
+        <p class="terminal-label">new TodoItem()</p>
+        <h1>What are we shipping today?</h1>
+    </div>
+
+    <form method="post" class="todo-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+        <label>
+            <span>Title</span>
+            <input asp-for="TodoItem.Title" autofocus placeholder="Patch the deploy script" />
+            <span asp-validation-for="TodoItem.Title" class="validation-message"></span>
+        </label>
+
+        <label>
+            <span>Description</span>
+            <textarea asp-for="TodoItem.Description" rows="6" placeholder="Leave enough context for future you."></textarea>
+            <span asp-validation-for="TodoItem.Description" class="validation-message"></span>
+        </label>
+
+        <div class="form-grid">
+            <label>
+                <span>Status</span>
+                <select asp-for="TodoItem.Status" asp-items="Html.GetEnumSelectList<TodoStatus>()"></select>
+            </label>
+            <label>
+                <span>Priority</span>
+                <select asp-for="TodoItem.Priority" asp-items="Html.GetEnumSelectList<TodoPriority>()"></select>
+            </label>
+        </div>
+
+        <div class="form-grid">
+            <label>
+                <span>Tags</span>
+                <input asp-for="TodoItem.Tags" placeholder="azure, ef-core, ui" />
+                <span asp-validation-for="TodoItem.Tags" class="validation-message"></span>
+            </label>
+            <label>
+                <span>Due date</span>
+                <input asp-for="TodoItem.DueDate" />
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-button">Create task</button>
+            <a asp-page="/Index" class="ghost-button">Cancel</a>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

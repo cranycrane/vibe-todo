@@ -1,0 +1,121 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="hero-panel">
+    <div>
+        <p class="terminal-label">~/vibe-todo $ run dashboard</p>
+        <h1>What are we shipping today?</h1>
+        <p class="hero-copy">A focused task board for programmers, prototype wranglers, and vibe coders.</p>
+    </div>
+    <a asp-page="/Todos/Create" class="primary-button">New task</a>
+</section>
+
+<section class="summary-grid" aria-label="Task summary">
+    <article class="summary-card">
+        <span class="summary-label">Total tasks</span>
+        <strong>@Model.TotalTasks</strong>
+        <span class="summary-hint">Open loops</span>
+    </article>
+    <article class="summary-card">
+        <span class="summary-label">Backlog vibes</span>
+        <strong>@Model.BacklogCount</strong>
+        <span class="summary-hint">Refactor later</span>
+    </article>
+    <article class="summary-card">
+        <span class="summary-label">Currently compiling</span>
+        <strong>@Model.InProgressCount</strong>
+        <span class="summary-hint">In the zone</span>
+    </article>
+    <article class="summary-card">
+        <span class="summary-label">Done and deployed</span>
+        <strong>@Model.DoneCount</strong>
+        <span class="summary-hint">Ship it</span>
+    </article>
+</section>
+
+<section class="toolbar-panel">
+    <form method="get" class="filter-form">
+        <label>
+            <span>Search</span>
+            <input asp-for="Search" placeholder="title, description, or tag" />
+        </label>
+        <label>
+            <span>Status</span>
+            <select asp-for="Status" asp-items="Html.GetEnumSelectList<TodoStatus>()" data-autosubmit>
+                <option value="">All statuses</option>
+            </select>
+        </label>
+        <label>
+            <span>Priority</span>
+            <select asp-for="Priority" asp-items="Html.GetEnumSelectList<TodoPriority>()" data-autosubmit>
+                <option value="">All priorities</option>
+            </select>
+        </label>
+        <button type="submit" class="secondary-button">Filter</button>
+        <a asp-page="/Index" class="ghost-button">Reset</a>
+    </form>
+    <p class="result-count">@Model.FilteredCount task@(Model.FilteredCount == 1 ? "" : "s") visible</p>
+</section>
+
+<section class="task-list" aria-label="Tasks">
+    @if (Model.TodoItems.Count == 0)
+    {
+        <div class="empty-state">
+            <p class="terminal-label">git status --short</p>
+            <h2>Working tree clean.</h2>
+            <p>No tasks match this query. Add something worth shipping.</p>
+            <a asp-page="/Todos/Create" class="primary-button">Create task</a>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.TodoItems)
+        {
+            <article class="task-card status-@item.Status.ToString().ToLowerInvariant() priority-@item.Priority.ToString().ToLowerInvariant()">
+                <div class="task-main">
+                    <div class="task-heading-row">
+                        <h2>
+                            <a asp-page="/Todos/Details" asp-route-id="@item.Id">@item.Title</a>
+                        </h2>
+                        <div class="task-badges">
+                            <span class="status-badge">@item.Status</span>
+                            <span class="priority-badge">@item.Priority</span>
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(item.Description))
+                    {
+                        <p class="task-description">@item.Description</p>
+                    }
+                    <div class="task-meta">
+                        @if (!string.IsNullOrWhiteSpace(item.Tags))
+                        {
+                            <span>#@item.Tags.Replace(",", " #")</span>
+                        }
+                        @if (item.DueDate is not null)
+                        {
+                            <span>Due @item.DueDate.Value.ToString("yyyy-MM-dd")</span>
+                        }
+                        <span>Updated @item.UpdatedAt.ToString("yyyy-MM-dd HH:mm") UTC</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    @if (item.Status != TodoStatus.Done)
+                    {
+                        <form method="post" asp-page-handler="MarkDone" asp-route-id="@item.Id">
+                            <input type="hidden" name="Search" value="@Model.Search" />
+                            <input type="hidden" name="Status" value="@Model.Status" />
+                            <input type="hidden" name="Priority" value="@Model.Priority" />
+                            <button type="submit" class="ship-button">Ship it</button>
+                        </form>
+                    }
+                    <a asp-page="/Todos/Edit" asp-route-id="@item.Id">Edit</a>
+                    <a asp-page="/Todos/Details" asp-route-id="@item.Id">Details</a>
+                    <a asp-page="/Todos/Delete" asp-route-id="@item.Id" class="danger-link">Delete</a>
+                </div>
+            </article>
+        }
+    }
+</section>
